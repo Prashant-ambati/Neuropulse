@@ -1,5 +1,13 @@
 # NeuroPulse
 
+**[Try the interactive demo](https://prashant-ambati.github.io/Neuropulse/)** · [Demo source](docs/demo.js) · No sign-in required
+
+Build a focus schedule from short check-ins. Compare how different break lengths fit a work session.
+
+Standalone schedule planner with a transparent rule. No HealthKit access or medical predictions. The iOS Core ML model is a placeholder.
+
+Run locally with `python3 -m http.server 8000 --directory docs` and open http://localhost:8000.
+
 **NeuroPulse** is a fully on-device, AI-powered focus and energy tracker designed for iOS 18+ (internal iOS 26 guidelines). It leverages the latest Apple technologies for privacy, intelligence, and adaptive design.
 
 ---
