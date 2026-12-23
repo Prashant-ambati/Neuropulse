@@ -104,6 +104,48 @@ $('#reset').onclick = () => location.reload()
 slider('time', 'Available minutes', 120, 30, 240, 5)
 slider('energy', 'Self-rated energy', 6, 1, 10)
 slider('pause', 'Break minutes', 5, 1, 20)
+let blocks = [],
+  elapsed = 0,
+  start = 0,
+  timer
+const clock = document.createElement('p')
+clock.setAttribute('role', 'timer')
+panel.append(clock)
+const toggle = button('Start focus', () => {
+  if (timer) {
+    elapsed += Date.now() - start
+    stop('Resume')
+  } else {
+    start = Date.now()
+    timer = setInterval(tick, 250)
+    toggle.textContent = 'Pause'
+    tick()
+  }
+})
+function stop(label) {
+  clearInterval(timer)
+  timer = null
+  toggle.textContent = label
+}
+function tick() {
+  const sec = Math.floor((elapsed + Date.now() - start) / 1000),
+    b = blocks.find(([, n, t]) => (t + n) * 60 > sec)
+  if (!b) {
+    clock.textContent = 'Session complete'
+    elapsed = 0
+    stop('Restart')
+    return
+  }
+  const left = (b[1] + b[2]) * 60 - sec
+  clock.textContent =
+    (b[0] ? 'Focus' : 'Break') +
+    ' · ' +
+    Math.floor(left / 60) +
+    'm ' +
+    (left % 60) +
+    's'
+}
+button('Clear timer', () => render())
 function render() {
   let focus = 10 + num('energy') * 3,
     t = 0,
@@ -124,6 +166,10 @@ function render() {
         bar('Minute ' + t + ' · ' + (a ? 'Focus' : 'Break'), n, 40, n + ' min'),
       )
       .join('')
+  blocks = plan
+  stop('Start focus')
+  elapsed = 0
+  clock.textContent = 'Ready · editing the plan resets the timer'
 }
 
 render()

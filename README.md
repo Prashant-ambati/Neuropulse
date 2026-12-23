@@ -1,6 +1,6 @@
 # NeuroPulse
 
-**[Try the interactive demo](https://prashant-ambati.github.io/Neuropulse/)** · [Demo source](docs/demo.js) · No sign-in required
+[Showcase](https://prashant-ambati.github.io/Prashant-ambati/showcases/neuropulse/) · **[Open live app](https://prashant-ambati.github.io/Neuropulse/)** · [App source](docs/demo.js) · No sign-in required
 
 Build a focus schedule from short check-ins. Compare how different break lengths fit a work session.
 
@@ -86,3 +86,6 @@ On first launch, users see:
 ---
 
 © 2024 NeuroPulse. All rights reserved. 
+## Browser workspace
+
+Use the run library to save up to 12 reports in this browser and compare them side by side. Export a current run as CSV or JSON, or import a JSON report from this app. Reports include entered text and results. Review them before sharing. Uploaded image pixels are excluded.
